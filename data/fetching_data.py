@@ -19,6 +19,18 @@ Headers = {'x-apisports-key': API_KEY}
 def find_team_id(team_name: str) -> dict:
     conn = sqlite3.connect(DB_PATH)
     cursor = conn.cursor()
+
+    # try an exact match first
+    cursor.execute(
+        "SELECT DISTINCT name, team_id FROM teams WHERE LOWER(name) = ?",
+        (team_name.lower(),)
+    )
+    exact = cursor.fetchall()
+    if len(exact) == 1:
+        conn.close()
+        return {"id": exact[0][1], "name": exact[0][0]}
+
+    # fall back to substring matching
     cursor.execute(
         "SELECT DISTINCT name, team_id FROM teams WHERE LOWER(name) LIKE ?",
         (f"%{team_name.lower()}%",)
