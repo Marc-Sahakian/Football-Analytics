@@ -5,7 +5,7 @@ pitch-green accents. Wraps main.py's LangChain agent.
 """
 
 import streamlit as st
-from main import ask
+from coordinator import ask
 
 st.set_page_config(page_title="Match Analyst", page_icon="⚽", layout="centered")
 
