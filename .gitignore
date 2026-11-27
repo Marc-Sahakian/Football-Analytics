@@ -19,3 +19,5 @@ Thumbs.db
 # editor
 .vscode/
 .idea/
+
+rag/documents
